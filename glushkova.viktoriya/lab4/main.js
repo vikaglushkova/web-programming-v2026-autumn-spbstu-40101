@@ -36,6 +36,7 @@ function renderPosts() {
     card.setAttribute('data-testid', 'entity-card');
 
     card.innerHTML = `
+      <span class="post-id">#${post.id}</span>
       <h2>${post.title}</h2>
       <div class="tags">
         ${post.tags
@@ -43,7 +44,7 @@ function renderPosts() {
             (tag) => `
           <span class="tag">
             ${tag}
-            <button class="delete-tag" data-tag="${tag}">x</button>
+            <button type="button" class="delete-tag" data-tag="${tag}">x</button>
           </span>
         `,
           )
@@ -60,12 +61,12 @@ function renderPosts() {
         <input type="text" name="text" placeholder="Комментарий" required />
         <button type="submit">Добавить комментарий</button>
       </form>
-      <button class="delete" data-testid="delete-entity">Удалить пост</button>
+      <button type="button" class="delete" data-testid="delete-entity">Удалить пост</button>
     `;
 
     card.querySelector('.delete').addEventListener('click', () => {
       setTimeout(() => {
-        posts = posts.filter((p) => p.id !== post.id);
+        posts = posts.filter((p) => String(p.id) !== String(post.id));
         savePosts();
         renderPosts();
       }, 300);
@@ -73,8 +74,9 @@ function renderPosts() {
 
     card.querySelector('.comment-form').addEventListener('submit', (e) => {
       e.preventDefault();
-      const author = e.target.author.value;
-      const text = e.target.text.value;
+      const form = e.currentTarget;
+      const author = form.elements.author.value;
+      const text = form.elements.text.value;
       setTimeout(() => {
         post.addComment({author, text});
         savePosts();
@@ -96,23 +98,31 @@ function renderPosts() {
   });
 }
 
-// Добавление нового поста
 document
   .querySelector('[data-testid="entity-form"]')
   .addEventListener('submit', (e) => {
     e.preventDefault();
-    const title = e.target.title.value;
-    const newId =
-      posts.length > 0 ? Math.max(...posts.map((p) => p.id)) + 1 : 1;
+    const form = e.currentTarget;
+    const title = form.elements.title.value.trim();
+    const idValue = form.elements.id.value.trim();
+
+    if (!title) {
+      return;
+    }
+
+    const numericIds = posts
+      .map((p) => Number(p.id))
+      .filter((n) => !Number.isNaN(n));
+    const fallbackId = numericIds.length > 0 ? Math.max(...numericIds) + 1 : 1;
+    const newId = idValue || fallbackId;
 
     setTimeout(() => {
       posts.push(new BlogPost(newId, title, [], []));
       savePosts();
       renderPosts();
-      e.target.reset();
+      form.reset();
     }, 300);
   });
 
-// Инициализация
 loadPosts();
 renderPosts();

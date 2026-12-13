@@ -28,7 +28,7 @@ export class BlogPost {
 export function groupPostsByTag(posts) {
   const map = new Map();
   posts.forEach((post) => {
-    post.tags.forEach((tag) => {
+    (post.tags || []).forEach((tag) => {
       if (!map.has(tag)) {
         map.set(tag, []);
       }
@@ -41,15 +41,18 @@ export function groupPostsByTag(posts) {
 export function getUniqueTags(posts) {
   const set = new Set();
   posts.forEach((post) => {
-    post.tags.forEach((tag) => set.add(tag));
+    (post.tags || []).forEach((tag) => set.add(tag));
   });
   return set;
 }
 
-export function getPostsByCommentCount(posts) {
+export function groupPostsByCommentCount(posts) {
   const map = new Map();
   posts.forEach((post) => {
-    const count = post.commentCount;
+    const count =
+      typeof post.commentCount === 'number'
+        ? post.commentCount
+        : (post.comments || []).length;
     if (!map.has(count)) {
       map.set(count, []);
     }
@@ -59,13 +62,13 @@ export function getPostsByCommentCount(posts) {
 }
 
 export function findPostsByTag(posts, tag) {
-  return posts.filter((post) => post.tags.includes(tag));
+  return posts.filter((post) => (post.tags || []).includes(tag));
 }
 
 export function getAllCommentAuthors(posts) {
   const authors = [];
   posts.forEach((post) => {
-    post.comments.forEach((comment) => {
+    (post.comments || []).forEach((comment) => {
       authors.push(comment.author);
     });
   });

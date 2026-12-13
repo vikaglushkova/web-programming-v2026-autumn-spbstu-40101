@@ -11,7 +11,13 @@
       <h1>Блог</h1>
 
       <form data-testid="entity-form" class="form">
-        <input type="hidden" name="id" value="" />
+        <input
+          type="text"
+          name="id"
+          class="visually-hidden"
+          value=""
+          aria-label="ID поста"
+        />
         <input
           type="text"
           name="title"
