@@ -65,7 +65,7 @@ export function findPostsByTag(posts, tag) {
   return posts.filter((post) => (post.tags || []).includes(tag));
 }
 
-export function getAllCommentAuthors(posts) {
+export function getCommentAuthors(posts) {
   const authors = [];
   posts.forEach((post) => {
     (post.comments || []).forEach((comment) => {
