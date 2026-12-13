@@ -10,8 +10,8 @@
     <main class="app">
       <h1>Блог</h1>
 
-      <!-- Форма добавления поста -->
       <form data-testid="entity-form" class="form">
+        <input type="hidden" name="id" value="" />
         <input
           type="text"
           name="title"
@@ -21,7 +21,6 @@
         <button type="submit">Добавить пост</button>
       </form>
 
-      <!-- Список карточек -->
       <div data-testid="entity-list" class="list"></div>
     </main>
 

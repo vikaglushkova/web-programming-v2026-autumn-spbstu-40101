@@ -46,7 +46,7 @@ export function getUniqueTags(posts) {
   return set;
 }
 
-export function groupPostsByCommentCount(posts) {
+export function getPostsByCommentCount(posts) {
   const map = new Map();
   posts.forEach((post) => {
     const count = post.commentCount;
@@ -58,7 +58,7 @@ export function groupPostsByCommentCount(posts) {
   return map;
 }
 
-export function getPostsByTag(posts, tag) {
+export function findPostsByTag(posts, tag) {
   return posts.filter((post) => post.tags.includes(tag));
 }
 

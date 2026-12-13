@@ -1,11 +1,4 @@
-import {
-  BlogPost,
-  groupPostsByTag,
-  getUniqueTags,
-  getPostsByCommentCount,
-  getPostsByTag,
-  getAllCommentAuthors,
-} from './model.js';
+import {BlogPost} from './model.js';
 
 const STORAGE_KEY = 'blog_posts';
 let posts = [];
@@ -70,7 +63,6 @@ function renderPosts() {
       <button class="delete" data-testid="delete-entity">Удалить пост</button>
     `;
 
-    // Удаление поста
     card.querySelector('.delete').addEventListener('click', () => {
       setTimeout(() => {
         posts = posts.filter((p) => p.id !== post.id);
@@ -79,7 +71,6 @@ function renderPosts() {
       }, 300);
     });
 
-    // Добавление комментария
     card.querySelector('.comment-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const author = e.target.author.value;
@@ -91,7 +82,6 @@ function renderPosts() {
       }, 300);
     });
 
-    // Удаление тега
     card.querySelectorAll('.delete-tag').forEach((btn) => {
       btn.addEventListener('click', () => {
         setTimeout(() => {
